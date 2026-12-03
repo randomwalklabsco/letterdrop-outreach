@@ -1,0 +1,41 @@
+{
+  "name": "letterdrop-outreach",
+  "description": "Turn Letterdrop's in-market leads into outreach the user approves: LinkedIn connection notes and messages sent from the user's own LinkedIn (in their browser, or as a copy-ready list), and persona email sequences in their own email tool (Smartlead, Apollo, HubSpot and others). Reads Letterdrop data through the Letterdrop connector.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Letterdrop",
+    "url": "https://letterdrop.com"
+  },
+  "homepage": "https://letterdrop.com",
+  "privacyPolicyUrl": "https://letterdrop.com/privacy",
+  "repository": "https://github.com/randomwalklabsco/letterdrop-outreach",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "outbound",
+    "linkedin",
+    "email",
+    "smartlead",
+    "apollo",
+    "hubspot",
+    "competitive-intelligence",
+    "pipeline"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "userConfig": {
+    "letterdrop_api_key": {
+      "type": "string",
+      "title": "Letterdrop API key",
+      "description": "Optional, Claude Code only. Leave empty to use the Letterdrop connector (sign-in, no key). To use a key instead: in Letterdrop open Settings, then Integrations, then Manage API keys.",
+      "sensitive": true
+    }
+  },
+  "network": {
+    "hosts": [
+      "mcp.letterdrop.com",
+      "api.letterdrop.com",
+      "server.smartlead.ai",
+      "api.apollo.io"
+    ]
+  }
+}

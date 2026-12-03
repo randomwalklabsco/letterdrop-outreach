@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+*.log
+__pycache__/
+
+# Eval run output
+evals/results/
+
+# Never commit API keys
+.env
+*.key
+api_key
+
+# Not part of the public plugin
+evals/

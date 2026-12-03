@@ -1,0 +1,15 @@
+{
+  "name": "letterdrop-outreach",
+  "description": "Letterdrop's outreach plugin: work your Letterdrop leads on LinkedIn and email, with messages you approve first.",
+  "owner": {
+    "name": "Letterdrop",
+    "url": "https://letterdrop.com"
+  },
+  "plugins": [
+    {
+      "name": "letterdrop-outreach",
+      "source": "./",
+      "description": "LinkedIn and email outreach on your Letterdrop leads. You approve every message; LinkedIn goes out from your own account, email from your own email tool."
+    }
+  ]
+}
