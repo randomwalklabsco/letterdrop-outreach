@@ -13,7 +13,7 @@ come from reading the first as if it answered the second.
 ## Getting the data
 
 **The Letterdrop connector is the default.** It works in any AI assistant
-that accepts a custom connector (Claude, ChatGPT, Gemini, Grok and others)
+that accepts a custom connector (Claude, ChatGPT and others)
 and needs only a sign-in, no key. Its address is
 `https://mcp-extended.letterdrop.com/mcp`.
 

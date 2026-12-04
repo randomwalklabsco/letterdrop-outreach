@@ -29,18 +29,14 @@ About 2 minutes. You paste one link and sign in. No API key, nothing to code.
 On a Claude Team or Enterprise plan, an admin can add both once for
 everyone.
 
-### ChatGPT, Gemini and other assistants
+### ChatGPT and other assistants
 
 1. **Connect Letterdrop.** Add a custom connector with the link
    `https://mcp-extended.letterdrop.com/mcp` and sign in. Where to find it:
    - **ChatGPT** (web): **Plugins**, then **+**, then **Add custom MCP
      server**. On Business and Enterprise plans an admin adds it once for
      the workspace.
-   - **Gemini** (personal Google account; work and school accounts can't
-     add connectors): **Customize**, then **Connectors**, then **+ Custom**.
-     Start each message with `@Letterdrop` so Gemini uses it.
-   - **Grok** can't connect yet: its custom connectors don't let you sign
-     in.
+   - **Gemini** and **Grok** aren't supported yet.
    - Others: look for "connectors", "apps" or "custom MCP server" in the
      settings.
 2. **Start.** In a new chat, copy and send this line:
@@ -117,8 +113,8 @@ company.
 ## What you need
 
 - A Letterdrop workspace with competitor monitoring set up.
-- An AI assistant that accepts a custom connector: Claude, ChatGPT, Gemini,
-  Grok and others.
+- An AI assistant that accepts a custom connector: Claude, ChatGPT and
+  others. Gemini and Grok aren't supported yet.
 - For LinkedIn in your browser: an assistant that can use your web browser (a
   browser extension, agent mode or computer use), with you signed in to
   LinkedIn. Without it you get a copy-ready list.
