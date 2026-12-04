@@ -183,11 +183,19 @@ def cmd_get(argv):
 
 
 def describe_workspace(key):
-    """A cheap read that confirms the key and names the workspace's competitors."""
-    result = request("/tracked-competitors", [], key)
+    """A cheap read that confirms the key and names the vendors in the workspace's category."""
+    try:
+        result = request("/vendors", [], key)
+    except ApiError as err:
+        # An API without /vendors (before GET-10973) still serves the same list
+        # as /tracked-competitors.
+        if "error 404" not in str(err):
+            raise
+        result = request("/tracked-competitors", [], key)
     data = result.get("data") or {}
-    rows = data.get("tracked_competitors", []) if isinstance(data, dict) else data
-    return [c.get("competitor_name") for c in rows if isinstance(c, dict) and c.get("competitor_name")]
+    rows = (data.get("vendors") or data.get("tracked_competitors") or []) if isinstance(data, dict) else data
+    names = [c.get("vendor_name") or c.get("competitor_name") for c in rows if isinstance(c, dict)]
+    return [name for name in names if name]
 
 
 def cmd_check(_argv):
