@@ -32,7 +32,7 @@
   },
   "network": {
     "hosts": [
-      "mcp.letterdrop.com",
+      "mcp-extended.letterdrop.com",
       "api.letterdrop.com",
       "server.smartlead.ai",
       "api.apollo.io"

@@ -11,11 +11,10 @@ About 2 minutes. You paste one link and sign in. No API key, nothing to code.
 ### Claude (web or desktop)
 
 1. **Connect Letterdrop.** In Claude, open **Customize**, then
-   **Connectors**. Find **Letterdrop** and click **Connect**. If it isn't
-   listed, click **Add custom connector**, name it `Letterdrop`, paste this
-   link and click **Continue**:
+   **Connectors**, then click **Add custom connector**. Name it
+   `Letterdrop`, paste this link and click **Continue**:
    ```
-   https://mcp.letterdrop.com/mcp
+   https://mcp-extended.letterdrop.com/mcp
    ```
    Sign in to Letterdrop and pick your workspace.
 2. **Add the plugin.** Open **Customize**, then **Plugins**, then **Add**,
@@ -30,17 +29,20 @@ About 2 minutes. You paste one link and sign in. No API key, nothing to code.
 On a Claude Team or Enterprise plan, an admin can add both once for
 everyone.
 
-### ChatGPT, Gemini, Grok and other assistants
+### ChatGPT, Gemini and other assistants
 
 1. **Connect Letterdrop.** Add a custom connector with the link
-   `https://mcp.letterdrop.com/mcp` and sign in. Where to find it:
+   `https://mcp-extended.letterdrop.com/mcp` and sign in. Where to find it:
    - **ChatGPT** (web): **Plugins**, then **+**, then **Add custom MCP
      server**. On Business and Enterprise plans an admin adds it once for
      the workspace.
-   - **Gemini**: **Settings**, then **Connected apps**, then **Custom
-     apps**, then **Add a custom app**.
-   - **Grok Bot** and others: look for "connectors", "apps" or "custom MCP
-     server" in the settings.
+   - **Gemini** (personal Google account; work and school accounts can't
+     add connectors): **Customize**, then **Connectors**, then **+ Custom**.
+     Start each message with `@Letterdrop` so Gemini uses it.
+   - **Grok** can't connect yet: its custom connectors don't let you sign
+     in.
+   - Others: look for "connectors", "apps" or "custom MCP server" in the
+     settings.
 2. **Start.** In a new chat, copy and send this line:
    ```
    Set up my LinkedIn outreach using github.com/randomwalklabsco/letterdrop-outreach
@@ -76,7 +78,7 @@ instructions for what they asked, read all of it, and follow it:
 - How to read Letterdrop's data (load it with either one):
   https://raw.githubusercontent.com/randomwalklabsco/letterdrop-outreach/main/skills/competitor-monitoring/SKILL.md
 
-They need the Letterdrop connector (`https://mcp.letterdrop.com/mcp`). If
+They need the Letterdrop connector (`https://mcp-extended.letterdrop.com/mcp`). If
 its tools are not available to you, give them the "Connect Letterdrop" step
 above for your app, in plain words, then continue.
 
@@ -128,7 +130,7 @@ company.
 - **Reads** your Letterdrop leads through the Letterdrop connector: names,
   job titles, LinkedIn profile links, work emails Letterdrop already found,
   company and CRM context, and why each account is worth contacting now.
-  The connector only reads.
+  The connector can also send, but these instructions only read through it.
 - **Searches the web** for public news about each company.
 - **LinkedIn:** shows you every note and message first. Only what you approve
   goes out, from your own account. In your browser it fills in the requests

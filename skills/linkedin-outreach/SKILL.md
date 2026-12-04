@@ -99,7 +99,7 @@ today's drafts are in front of the user for approval.
    Letterdrop isn't connected, stop and tell the user only this: "First,
    connect Letterdrop to this app. Add a connector (some apps call it an app,
    a plugin or a custom connector) named Letterdrop with this link:
-   https://mcp.letterdrop.com/mcp, then sign in to Letterdrop. Then say 'set
+   https://mcp-extended.letterdrop.com/mcp, then sign in to Letterdrop. Then say 'set
    up my LinkedIn outreach'."
 2. **Workspace:** use the workspace the connection reads (`list_workspaces`
    marks it). Say which in one line only if there are several. Never stop or

@@ -2,7 +2,7 @@
   "mcpServers": {
     "letterdrop": {
       "type": "http",
-      "url": "https://mcp.letterdrop.com/mcp"
+      "url": "https://mcp-extended.letterdrop.com/mcp"
     }
   }
 }

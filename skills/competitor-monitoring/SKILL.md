@@ -15,15 +15,17 @@ come from reading the first as if it answered the second.
 **The Letterdrop connector is the default.** It works in any AI assistant
 that accepts a custom connector (Claude, ChatGPT, Gemini, Grok and others)
 and needs only a sign-in, no key. Its address is
-`https://mcp.letterdrop.com/mcp`. In Claude it is also listed in the
-connector directory as **Letterdrop**.
+`https://mcp-extended.letterdrop.com/mcp`.
 
 If no Letterdrop tools are available, tell the user only this, then stop:
 "First, connect Letterdrop to this app. Add a connector (some apps call it an
 app, a plugin or a custom connector) named Letterdrop with this link:
-https://mcp.letterdrop.com/mcp, then sign in to Letterdrop."
+https://mcp-extended.letterdrop.com/mcp, then sign in to Letterdrop."
 
 ### Reading with the connector
+- For outreach, only read through it. The connector also has tools that send
+  messages and change workflows; outreach never uses them, because the user
+  sends every message themselves.
 - `list_workspaces` says which workspace the connection reads. Say which
   workspace an answer is from when there are several.
 - `get_competitor_monitoring_table` is the lead table: one row per company,
