@@ -273,62 +273,56 @@ from Letterdrop's web pages.
 
 ### D1: pull the in-market list
 In-market = in the buyer profile, **not a customer**, **no open
-opportunity** (or lost more than 90 days ago), with a competitor signal
-worth acting on, and nobody on the team has reached out yet.
+opportunity**, with a competitor signal worth acting on, and nobody on the
+team has reached out yet. Letterdrop already decides this and ranks it.
 
-**Connector (default):** `get_competitor_monitoring_table` with
-`priority: ["high","medium"]`, `stages:
-["aware_of_competitor","prospecting","early_stage","late_stage"]`,
-`outreach_status: ["__no_outreach__"]`, `customer_status:
-"not_existing_customer"`, `include: ["contacts","buying_committee"]`,
-`limit: 100`, following `pagination.nextOffset` while `hasMore`. Never pass
-`best_fit`. Work emails Letterdrop already found come back as
-`workEmail`.
+**Connector (default):** as `competitor-monitoring` → "Getting the data"
+says: `prioritize_accounts` (`limit: 50`, `people_per_account: 3`) for
+accounts with a dated signal, then `find_accounts` for accounts whose
+signals are all historic. That covers High, Medium and Low priority. A
+person with `has_email: true` already has a work email in Letterdrop: read
+it from `get_account_brief` (`contact_work_email`), or from `find_accounts`
+with `include: ["contact_info"]`.
 
 **Optional API** (only when `competitor-monitoring` says to use it):
 ```
 letterdrop_api.py get /accounts \
   account_priority=High account_priority=Medium account_priority=Low \
-  "account_competitor_cycle_stage=Aware of Competitor" \
-  account_competitor_cycle_stage=Prospecting \
-  "account_competitor_cycle_stage=Early Stage" \
-  "account_competitor_cycle_stage=Late Stage" \
   outreach_status=not_reached_out crm_is_customer=false \
-  latest_signal_within_days=90 \
-  filter[account_signal_is_historic]=false \
+  sort=account_priority order=desc \
   include=contacts,buying_committee,contact_info \
   page_size=100 --all --max-rows 500 --out leads.json
 ```
 `contact_info` brings the work emails Letterdrop already found, which saves
 lookups in D3. **Never pass `account_icp_fit`.** Filtering to ICP-fit
-accounts drops most of the list; use fit only as a ranking boost.
+accounts drops most of the list. On this path, also drop accounts where the
+CRM deal is open (`crm_has_open_opp: true`) or the latest deal closed lost
+less than 60 days ago (`crm_latest_opp_close_date`); the connector's tools
+do that already.
 
-Then drop accounts where the CRM deal is open (`crm_has_open_opp: true`), or
-the latest deal closed lost (its stage says lost) less than 90 days ago
-(`crm_latest_opp_close_date`). Drop contacts with `outreach_contacted: true`,
-historic signals (`signal_is_historic: true`), `contact_fit: "Do not
-contact"`, or titles the user excluded. Drop people who have **changed
-jobs**: a `contact_job_title` that names a different current employer
-("Account Executive at Brightwave" on a Corvel account, or "ex-Corvel")
-means the work email on file is stale.
+On either path, drop contacts with `outreach_contacted: true`,
+`contact_fit: "Do not contact"`, a `recommended_channels` that is set and
+doesn't name Email, or titles the user excluded. Drop people who have
+**changed jobs**: a `contact_job_title` that names a different current
+employer ("Account Executive at Brightwave" on a Corvel account, or
+"ex-Corvel") means the work email on file is stale. Keep historic-only
+accounts; their signal has no date, so never call it recent.
 
 The backlog is fine: on the first run the list may hold weeks of accounts.
-Rank and take from the top; tomorrow continues where today stopped. New =
-not in the checkpoint.
+Take from the top; tomorrow continues where today stopped. New = not in the
+checkpoint.
 
-### D2: rank
-1. Signal contacts (`contact_type: "Signal Contact"`) before buying
-   committee.
-2. Within each: `account_priority` High → Medium → Low.
-3. Tiebreakers: fresher `contact_latest_signal_date`; `account_icp_fit:
-   true` (a boost, never a filter); `contact_fit` Strong before Potential;
-   title closer to a core persona.
-4. At most 3 people per account per day (signal contacts first).
+### D2: order
+Keep Letterdrop's order: never re-rank by stage, signal type, date or ICP
+fit.
+1. Merge the two lists by `account_priority` (High → Medium → Low), keeping
+   each tool's order within a priority.
+2. Within a company, take its people in the order given (signal contacts
+   and Strong fit first).
+3. At most 3 people per account per day.
 
-**Ignore for email:** `recommended_channels`, `recommended_email` (including
-`false`), the weekly outreach plan, cycle-stage wording and
-`account_icp_fit_reason`. They are for other channels, so an unset plan
-never blocks email.
+**Ignore for email:** cycle-stage wording and `account_icp_fit_reason`. A
+blank `recommended_channels`, or no weekly plan at all, never blocks email.
 
 The daily number (see **Daily volume**) counts people who actually get
 enrolled, so walk down the ranked list until that many have an email and a
@@ -354,7 +348,8 @@ already there for today).
   line with the count.
 - **Opening line:** write one per person with an email, per Rule 3. Per
   company, look for the dated fact in this order: `account_confirmed_project`
-  and `get /accounts/{account_id}/job-postings` (never a posting's competitor
+  and job postings (`get_account_brief`, or the API's
+  `get /accounts/{account_id}/job-postings`; never a posting's competitor
   mentions), then one web search for company news. One search per company,
   shared by everyone at that company, run in parallel batches. Nothing
   dated found → the role-at-a-company-like-theirs line from their title,

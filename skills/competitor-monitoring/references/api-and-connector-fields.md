@@ -13,7 +13,7 @@ fallback path.
 | Exclude current customers | `crm_is_customer=false` | `customer_status: "not_existing_customer"` |
 | Priority | `account_priority=High` (repeat for each: `High`, `Medium`, `Low`, `Nurture`) | `priority: ["high","medium"]` (`high`, `medium`, `nurture`) |
 | Recent signals only | `latest_signal_within_days=14` | `last_activity_within_days: 14` |
-| Leave out historic-only accounts | `filter[account_signal_is_historic]=false` | (filter rows on `hasOnlyHistoricInitialConnections`) |
+| Historic-only accounts (`true`) or the rest (`false`) | `filter[account_signal_is_historic]=true` | (filter rows on `hasOnlyHistoricInitialConnections`) |
 | Cycle stage | `account_competitor_cycle_stage=Early Stage` (values: `Aware of Competitor`, `Historical`, `Prospecting`, `Early Stage`, `Late Stage`) | `stages: ["early_stage"]` |
 | Decision-makers too | `include=contacts,buying_committee` | `include: ["contacts","buying_committee"]` |
 | Emails Letterdrop already found | add `contact_info` to `include` | always returned |

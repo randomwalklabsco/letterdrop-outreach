@@ -28,18 +28,37 @@ https://mcp-extended.letterdrop.com/mcp, then sign in to Letterdrop."
   sends every message themselves.
 - `list_workspaces` says which workspace the connection reads. Say which
   workspace an answer is from when there are several.
-- `get_competitor_monitoring_table` is the lead table: one row per company,
-  with `contacts` (people who produced a signal) and `buyingCommittee`
-  (decision-makers at the same company). For an outreach list use
-  `outreach_status: ["__no_outreach__"]`, `customer_status:
-  "not_existing_customer"`, `priority: ["high", "medium"]`,
-  `last_activity_within_days`, and `include: ["contacts",
-  "buying_committee"]`. Use `limit: 100` and follow
-  `pagination.nextOffset` while `pagination.hasMore` is true, stopping once
-  you have enough people. Filters run on the server; narrow with them rather
-  than fetching everything.
-- `get_competitor_monitoring_account_details` is one company in depth:
-  outreach timeline, replies, signals, deals and the full committee.
+- **Who to contact today:** `prioritize_accounts` (`goal: "outreach"`, the
+  default; `limit` up to 50, `people_per_account` up to 3). It returns
+  accounts best first in Letterdrop's order (High, Medium, then Low
+  priority), each with `why_now` and its `people` (`contact_name`,
+  `contact_job_title`, `contact_linkedin_url`, `contact_type`, `contact_fit`,
+  `what_they_did`, `recommended_channels`, and `has_email: true` when
+  Letterdrop already found a work email). It already leaves out customers,
+  accounts with an open deal or recent outreach, recent losses, and accounts
+  someone dismissed or claimed, and counts them in `excluded_counts`.
+- It reads only accounts with a dated signal. Accounts whose signals are all
+  historic are still worth contacting: also call `find_accounts` with
+  `preset: "sell_now"`, `sort: "account_priority"`, `filter:
+  {"account_signal_is_historic": true}` and `include: ["contacts",
+  "buying_committee", "contact_info"]`, following
+  `pagination.next_cursor`, and skip rows whose `work_status` is
+  `dismissed`, `claimed` or `in_outreach`.
+- Keep Letterdrop's order. Priority already weighs the signals, the people
+  involved, recency, the cycle stage and the CRM history: don't re-rank by
+  any of those, and don't drop or move down an account for lacking a recent
+  date. Contact Strong fit people first. When a person's
+  `recommended_channels` is set (for example "LinkedIn + Call"), use only
+  the channels it names; a blank means no plan, not "don't contact".
+- `get_account_brief` is one company in depth: why now, a dated timeline,
+  the people with their work emails (`contact_work_email`), what the team
+  already did there, and deals.
+- These tools use the same field names as the Letterdrop API, so the names
+  in the outreach skills apply as written. Only if they're missing, fall
+  back to `get_competitor_monitoring_table` (deprecated) with `preset:
+  "sell_now"`, `sort_field: "priority"` and `include: ["contacts",
+  "buying_committee"]`; its field names differ (see
+  `references/api-and-connector-fields.md`).
 - `get_knowledge_base_buyer_filters` is who counts as a buyer.
 - `get_knowledge_base_company_context` is what the user's own company does
   and who it sells to, as their team wrote it in Letterdrop.
@@ -172,8 +191,9 @@ account with `account_signal_is_historic: true`
 (`hasOnlyHistoricInitialConnections: true`), is an older record whose date
 is unknown, so its dates are empty on purpose. `signal_collected_date` (`collectedDate`) is
 when Letterdrop recorded it, often recent. Never present it as an activity
-date, and never count these as evidence of a live buying cycle. Leave them out
-with `filter[account_signal_is_historic]=false`.
+date or describe the signal as recent. Historic-only accounts keep their
+priority: keep them on outreach lists and don't move them down for lacking a
+date.
 
 **2. Buying committee members produced no signal.** `contact_type: "Signal
 Contact"` (`contactType: "Engaged Contact"`) means the signal came from that

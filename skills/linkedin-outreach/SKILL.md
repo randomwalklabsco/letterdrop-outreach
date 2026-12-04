@@ -193,27 +193,28 @@ two workspaces' leads.
 
 ### D1: who to contact
 Read today's leads as `competitor-monitoring` → "Getting the data" says:
-people at companies that are high or medium priority, not customers, not yet
-contacted by the team, with a signal in the last 14 days (30 on the first
-run), including the buying committee unless the user picked "only people
-showing buying signals". Get today's number plus a margin.
+`prioritize_accounts` for accounts with a dated signal, then `find_accounts`
+for accounts whose signals are all historic. That covers High, Medium and Low
+priority. Take people from the buying committee too unless the user picked
+"only people showing buying signals". Get today's number plus a margin.
 
 Drop, and count in the summary:
 - anyone already in the notes' outreach log
-- historic records (`signal_is_historic: true`, connector
-  `isHistoricInitialConnection: true`)
 - current customers, accounts with an open deal, and accounts whose latest
   deal stage says "do not" contact or reach out
-- anyone the team already contacted (`outreach_contacted: true`, connector
-  `contacted: true`) or who already replied (`outreach_replied: true`)
+- anyone the team already contacted (`outreach_contacted: true`) or who
+  already replied (`outreach_replied: true`)
 - gatekeepers (`contact_role: "gatekeeper"`, `contact_fit: "Do not
   contact"`, or a buying committee role ending in `_gatekeeper`)
+- anyone whose `recommended_channels` is set and doesn't name LinkedIn
 - anyone without a LinkedIn profile link
 
-Rank: people who showed signals on high-priority accounts first, then decision
-makers at those accounts, then medium priority. Within each group, the better
-fit first, then the most recent signal. At most 2 people per company,
-counting anyone at that company already in the outreach log.
+Order: keep Letterdrop's. Merge the two lists by `account_priority` (High,
+Medium, Low), keeping each tool's order within a priority, and within a
+company take its people in the order given (Strong fit first). Never re-rank
+by stage, signal type or date. At most 2 people per company, counting anyone
+at that company already in the outreach log. A historic-only account's
+signal has no date: never call it recent.
 
 If the email-outreach skill also runs for this user and today's list is
 already in the notes, use that same list so both channels reach the same
@@ -228,8 +229,8 @@ Never copy another prospect's details.
 ### D3: research
 Per company, find one dated, sourced fact from the last 6 months that makes
 the timing make sense (funding, launch, new leader, hiring, expansion):
-1. `account_confirmed_project` and job postings from the Letterdrop data,
-   each with a link and date. Never use a posting's competitor mentions.
+1. `account_confirmed_project` and job postings from the Letterdrop data
+   (`get_account_brief` has both), each with a link and date. Never use a posting's competitor mentions.
 2. Web search for news about the company.
 
 Per person: their job title from the Letterdrop data. Note the source link
