@@ -5,6 +5,16 @@ The Letterdrop API (`/accounts`, `/contacts`) and the Letterdrop connector
 names. Use the API column by default and the connector column only on the
 fallback path.
 
+The `vendor` names (`account_vendors`, `account_vendor_cycle_stage`,
+`account_vendor_cycle_reason`, `account_confirmed_vendor`, `vendor_name`,
+`vendor_rep_title`, `vendors_mentioned`, `/vendors`) need the API version
+that renamed them. An earlier API answers 400 `unrecognized parameter(s)` for
+a `vendor` parameter and returns only the earlier `competitor` names
+(`account_competitors`, `account_competitor_cycle_stage`, `competitor_name`,
+and so on, and `/tracked-competitors`). Both versions accept the earlier
+names, so on a 400 like that, or a response without the `vendor` fields,
+use the earlier names instead.
+
 ## Query parameters
 
 | Meaning | API | Connector |
