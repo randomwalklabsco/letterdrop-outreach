@@ -169,7 +169,7 @@ workspace's key (or switch workspaces in the connector).
 | Its CRM deals | `get /accounts/{account_id}/opportunities` |
 | Its job postings (dated, sourced facts) | `get /accounts/{account_id}/job-postings` |
 | Who counts as a buyer | `get /buyer-filters` |
-| Competitors tracked | `get /tracked-competitors` |
+| Vendors in your category (competitors tracked) | `get /vendors` (`get /tracked-competitors` if that is a 404) |
 
 URL-encode `account_id` in a path (`domain:acme.com` → `domain%3Aacme.com`).
 Work emails and phones that Letterdrop already found come only with
@@ -203,7 +203,7 @@ people, and their `signals` list is empty. The connector also puts
 `competitors` and `engagedWith` on committee entries; those describe the
 account. Never say or imply that a committee member did anything themselves.
 
-**3. The cycle stage is an estimate.** `account_competitor_cycle_stage`
+**3. The cycle stage is an estimate.** `account_vendor_cycle_stage`
 (`stage`) is an estimate. Never state it as a fact. `Historical`
 is not an in-market stage.
 

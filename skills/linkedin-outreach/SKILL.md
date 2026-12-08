@@ -54,7 +54,7 @@ person, their role and their company.
 
 Never write, in a note, message or reply:
 - the name of another vendor or product, including any in the data
-  (`account_competitors`, `competitor_name`, the connector's `competitors` or
+  (`account_vendors`, `vendor_name`, the connector's `competitors` or
   `engagedWith`), even as a question
 - the name of any other person
 - anything about the person's online activity, or "came across your profile"
