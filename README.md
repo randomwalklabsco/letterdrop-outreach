@@ -82,7 +82,8 @@ above for your app, in plain words, then continue.
 
 Setup takes a few minutes and asks only plain questions you answer with a
 tap. It reads your website and your Letterdrop settings to learn what you
-sell, then asks how you want to send and how many people a day. From then on
+sell, and what your team's messages that booked meetings have in common, then
+asks how you want to send and how many people a day. From then on
 each run:
 
 1. Picks today's people from your Letterdrop leads, skipping customers, open

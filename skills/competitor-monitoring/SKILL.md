@@ -62,6 +62,11 @@ https://mcp-extended.letterdrop.com/mcp, then sign in to Letterdrop."
 - `get_knowledge_base_buyer_filters` is who counts as a buyer.
 - `get_knowledge_base_company_context` is what the user's own company does
   and who it sells to, as their team wrote it in Letterdrop.
+- `get_outbound_messaging_insights` (API: `get /outbound-messaging-insights`)
+  is what the team's own outbound messages that booked meetings have in
+  common: patterns for the opener, the problem, what makes the product
+  different, social proof and the call to action, with example messages.
+  The outreach skills write from it when its `status` is `ready`.
 - Contacts carry `profileUrl` (LinkedIn), `jobTitle`, `workEmail` when
   Letterdrop already found one, `contacted`, `contactRole` and
   `buyingCommitteeRole`. Companies carry `isExistingCustomer`,

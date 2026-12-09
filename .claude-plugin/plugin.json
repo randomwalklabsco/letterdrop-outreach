@@ -1,7 +1,7 @@
 {
   "name": "letterdrop-outreach",
   "description": "Turn Letterdrop's in-market leads into outreach the user approves: LinkedIn connection notes and messages sent from the user's own LinkedIn (in their browser, or as a copy-ready list), and persona email sequences in their own email tool (Smartlead, Apollo, HubSpot and others). Reads Letterdrop data through the Letterdrop connector.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Letterdrop",
     "url": "https://letterdrop.com"
