@@ -95,7 +95,7 @@ is `ready`:
 
 When `status` is `not_enough_data`, or the tool isn't there, use the
 defaults below as they are. Never tell the user either way (Rule 2), except
-the one line in S4.
+the one line in S4 and the digest line in D0 when the insights change.
 
 ### Shape (Lavender cold email guidance)
 - **25–75 words** for the first email. Follow-ups 1–3 sentences.
@@ -300,7 +300,8 @@ scheduled tasks, say "Each weekday morning, say 'run my email outreach'."
 ## Daily run
 
 ### D0: load
-Read state (config, checkpoint). Once a week, call
+Read state (config, checkpoint). When the saved insights' `generated_at` is
+more than 7 days old, or none is saved, call
 `get_outbound_messaging_insights` again; when its `generated_at` is newer
 than the saved copy and its top patterns changed, save it and say in the
 digest that the templates can be refreshed to match. Rewrite templates only

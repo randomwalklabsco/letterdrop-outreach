@@ -111,9 +111,7 @@ today's drafts are in front of the user for approval.
    `company_description` is what they sell and `who_we_sell_to` is who they
    sell to, written by the user's team in Letterdrop: use them as they are.
    Still read 1 or 2 pages of their website (home, customers) for proof
-   points such as customer names or numbers. Then call
-   `get_outbound_messaging_insights` and save the result in the notes (see
-   D2). Only when Letterdrop has no
+   points such as customer names or numbers. Only when Letterdrop has no
    description: find the website (from the workspace name, the user's email
    domain, or the company the user named), read 2 to 4 pages of it (home,
    product, customers, pricing if public) and draft what they sell and who
@@ -124,10 +122,13 @@ today's drafts are in front of the user for approval.
    do you sell?". Never ask the user to describe their company when Letterdrop
    or their website already does. Never block on an empty buyer filter, and
    never tell the user it is empty.
-4. **Send mode:** **browser** if you can use the user's web browser,
+4. **What has booked meetings:** call `get_outbound_messaging_insights` and
+   save the result in the notes (see D2), whether or not Letterdrop has a
+   description.
+5. **Send mode:** **browser** if you can use the user's web browser,
    otherwise **list**.
-5. **Daily number:** 10 new people a day.
-6. **Notes:** use the shared outreach notes (see "Notes"). If you can't save
+6. **Daily number:** 10 new people a day.
+7. **Notes:** use the shared outreach notes (see "Notes"). If you can't save
    anything, use the defaults next time.
 
 ### S1: one message to the user
@@ -172,8 +173,12 @@ notes):
 
 Then one concrete, low-effort next step to offer (a short walkthrough, a
 sample, a teardown). See "The offer" below. When the messaging insights are
-ready (D2), take the three lines from their problem, uniqueness and social
-proof patterns first, and the next step from their call-to-action patterns.
+ready (D2), keep the three lines about the prospect, but write them in the
+words of the insights' problem patterns, and back the make-money line with
+one of their social proof patterns. Take the next step from their
+call-to-action patterns. One exception: when their most used call to action
+asks for a short call, message 2 may ask for that call instead of a
+no-meeting next step. Message 1 never asks for a meeting.
 
 ### S3: schedule
 If the app can run scheduled tasks (ChatGPT calls them Tasks; Claude,
@@ -237,9 +242,10 @@ here. Its examples are style references: never send or lightly edit one.
 Placeholders such as `{first_name}` and `{company}` stand for another
 prospect.
 
-Only when its `status` is `not_enough_data` and the user's CRM or email tool
-is connected to this app, look at a few messages that led to booked meetings
-and note what they had in common (length, opening, question asked).
+Only when its `status` is not `ready` (or the tool isn't there, or the call
+fails) and the user's CRM or email tool is connected to this app, look at a
+few messages that led to booked meetings and note what they had in common
+(length, opening, question asked).
 Otherwise use "The sequence" below as is. Never copy another prospect's
 details.
 
@@ -421,7 +427,7 @@ in the prospect's world. Never name a competitor or vendor.
 
 ### Message 2 (3 to 4 days later, no reply)
 "Reason I asked:" plus the make-money line of the offer, then the low-effort
-next step as a yes/no question.
+next step (or the short call, per S2) as a yes/no question.
 
 > Reason I asked: we help sales teams get new reps running live demos in their
 > first week. Happy to send a 2-minute video of how that would look at
@@ -451,7 +457,9 @@ product ("your reps get into deals earlier", not "our AI platform detects").
 
 Then pick one low-effort next step the prospect can say yes to without a
 meeting: a free sample, a short teardown of their setup, a 2-minute video. The
-meeting ask comes after they show interest, never in message 1.
+meeting ask comes after they show interest, never in message 1. The one
+exception is in S2: message 2 may ask for a short call when that is the
+team's most used call to action in the messaging insights.
 
 Source everything from the user's own company description, who-they-sell-to
 text, website and the messaging insights' social proof. If a claim (a
