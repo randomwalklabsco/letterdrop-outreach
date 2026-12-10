@@ -122,10 +122,13 @@ today's drafts are in front of the user for approval.
    do you sell?". Never ask the user to describe their company when Letterdrop
    or their website already does. Never block on an empty buyer filter, and
    never tell the user it is empty.
-4. **Send mode:** **browser** if you can use the user's web browser,
+4. **What has booked meetings:** call `get_outbound_messaging_insights` and
+   save the result in the notes (see D2), whether or not Letterdrop has a
+   description.
+5. **Send mode:** **browser** if you can use the user's web browser,
    otherwise **list**.
-5. **Daily number:** 10 new people a day.
-6. **Notes:** use the shared outreach notes (see "Notes"). If you can't save
+6. **Daily number:** 10 new people a day.
+7. **Notes:** use the shared outreach notes (see "Notes"). If you can't save
    anything, use the defaults next time.
 
 ### S1: one message to the user
@@ -169,7 +172,13 @@ notes):
 3. **Save time:** what work it removes.
 
 Then one concrete, low-effort next step to offer (a short walkthrough, a
-sample, a teardown). See "The offer" below.
+sample, a teardown). See "The offer" below. When the messaging insights are
+ready (D2), keep the three lines about the prospect, but write them in the
+words of the insights' problem patterns, and back the make-money line with
+one of their social proof patterns. Take the next step from their
+call-to-action patterns. One exception: when their most used call to action
+asks for a short call, message 2 may ask for that call instead of a
+no-meeting next step. Message 1 never asks for a meeting.
 
 ### S3: schedule
 If the app can run scheduled tasks (ChatGPT calls them Tasks; Claude,
@@ -221,10 +230,24 @@ already in the notes, use that same list so both channels reach the same
 people.
 
 ### D2: learn what has worked
-If the user's CRM or email tool is connected to this app, look at a few
-messages that led to booked meetings and note what they had in common
-(length, opening, question asked). Otherwise use "The sequence" below as is.
-Never copy another prospect's details.
+Use the messaging insights in the notes, from
+`get_outbound_messaging_insights`; call it again when the saved copy is more
+than a week old. When its `status` is `ready`, it lists what the team's own
+outbound messages that booked meetings have in common: patterns for the
+opener, the problem named, what makes the product different, social proof
+and the call to action, with example messages. In D4, open the way its
+openers open, name the problems it names, cite its social proof, and ask the
+way its calls to action ask, inside the writing rules, lengths and sequence
+here. Its examples are style references: never send or lightly edit one.
+Placeholders such as `{first_name}` and `{company}` stand for another
+prospect.
+
+Only when its `status` is not `ready` (or the tool isn't there, or the call
+fails) and the user's CRM or email tool is connected to this app, look at a
+few messages that led to booked meetings and note what they had in common
+(length, opening, question asked).
+Otherwise use "The sequence" below as is. Never copy another prospect's
+details.
 
 ### D3: research
 Per company, find one dated, sourced fact from the last 6 months that makes
@@ -313,7 +336,8 @@ or a `letterdrop-outreach/` file in a folder the assistant can write to. Test
 with a write-then-read before relying on it.
 
 It holds: what they sell, who they sell to, the offer, daily number, who to
-contact, send mode, the workspace name, the outreach log (per person: name,
+contact, send mode, the workspace name, the messaging insights (their
+`generated_at` and patterns), the outreach log (per person: name,
 company, profile link, step, date), and, when both channels run, today's list
 with its date. **Never put a password or key in it.**
 
@@ -356,8 +380,8 @@ checklist at the bottom before showing it.
   Funding news ("raised $40M") is fine.
 - Anything Rule 2 rules out, including any other vendor's name.
 - Claims about results that the user did not give you. Use only proof points
-  from the user's own company description or website, quoted as they wrote
-  them.
+  from the user's own company description, website or the messaging
+  insights' social proof, quoted as they wrote them.
 - A pitch in the connection note. The note never mentions the user's product,
   company or what they sell, and never says "I saw", "I noticed" or "came
   across". Bad: "saw you're leading the move to self-serve analytics, that's
@@ -384,8 +408,8 @@ checklist at the bottom before showing it.
 
 ## The sequence
 
-Use this shape unless the user's own booked-meeting threads (D2)
-show a better one.
+Use this shape unless the messaging insights or the user's own
+booked-meeting threads (D2) show a better one.
 
 ### Connection note (no pitch)
 One specific, true line about them or their company, then "happy to connect".
@@ -403,7 +427,7 @@ in the prospect's world. Never name a competitor or vendor.
 
 ### Message 2 (3 to 4 days later, no reply)
 "Reason I asked:" plus the make-money line of the offer, then the low-effort
-next step as a yes/no question.
+next step (or the short call, per S2) as a yes/no question.
 
 > Reason I asked: we help sales teams get new reps running live demos in their
 > first week. Happy to send a 2-minute video of how that would look at
@@ -433,8 +457,10 @@ product ("your reps get into deals earlier", not "our AI platform detects").
 
 Then pick one low-effort next step the prospect can say yes to without a
 meeting: a free sample, a short teardown of their setup, a 2-minute video. The
-meeting ask comes after they show interest, never in message 1.
+meeting ask comes after they show interest, never in message 1. The one
+exception is in S2: message 2 may ask for a short call when that is the
+team's most used call to action in the messaging insights.
 
 Source everything from the user's own company description, who-they-sell-to
-text and website. If a claim (a customer name, a number) is not written
-there, do not use it.
+text, website and the messaging insights' social proof. If a claim (a
+customer name, a number) is not written there, do not use it.

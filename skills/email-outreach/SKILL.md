@@ -70,6 +70,33 @@ role or company.
 
 ## Rule 3: writing the emails (Lavender + no slop)
 
+### What already books meetings for this team
+`get_outbound_messaging_insights` returns what the user's own outbound
+messages that booked meetings have in common: up to five patterns each for
+the opener, the problem named, what makes the product different, social
+proof and the call to action (most used first, each with an example quote),
+a few lines of guidance and up to five example messages. When its `status`
+is `ready`:
+- It outranks the generic defaults in this section on angle. Build each
+  persona's problems, proof point and framework from its patterns first,
+  then the website.
+- Write in the same style: open the way its openers open, name the problems
+  it names, say what makes the product different the way it does, cite the
+  social proof it cites, and ask the way its calls to action ask.
+- Its social proof counts as given by the user: these are their real
+  customers and results, quoted as written.
+- The examples are style references. Never send one or lightly edit one.
+  Placeholders such as `{first_name}` and `{company}` stand for another
+  prospect: never fill them with anything but this lead's own details.
+- Everything else here still applies: Rule 1, the shape, the slop check.
+  Two exceptions, only when the patterns show it: a first touch may ask for
+  a short call when that is the most used call to action, and the subject
+  may follow the examples' subject style instead of the 1–3 word rule.
+
+When `status` is `not_enough_data`, or the tool isn't there, use the
+defaults below as they are. Never tell the user either way (Rule 2), except
+the one line in S4 and the digest line in D0 when the insights change.
+
 ### Shape (Lavender cold email guidance)
 - **25–75 words** for the first email. Follow-ups 1–3 sentences.
 - **3rd–5th grade reading level.** Short words, short sentences.
@@ -90,8 +117,8 @@ role or company.
 ### First touch: pick one framework per persona
 - **Vanilla Ice Cream** (default): observation about the role at this
   kind of company → the problem it causes → one line of credibility (a
-  real customer or number from the website) → one-line solution →
-  conversation starter.
+  real customer or number from the messaging insights' social proof or the
+  website) → one-line solution → conversation starter.
 - **Mouse Trap with Context** (senior execs, very short): observation →
   binary question that implies the fix → one line on what we do.
 - **Customer Mirror** (when the site has a strong, relevant case study):
@@ -179,6 +206,8 @@ checklist of steps done and not done, and don't ask "shall I continue?".
    in Letterdrop about what they sell and to whom. Infer the website from the
    workspace name, the user's email domain, or the company the user named.
    Never ask the user to describe their company when either one has it.
+   Then call `get_outbound_messaging_insights` and keep the result for S2
+   and S3 (see Rule 3 → "What already books meetings for this team").
 5. **Volume.** 20 new people a day unless the user picks another number in
    S1 (see **Daily volume**).
 
@@ -224,9 +253,12 @@ outreach plan, or anything about buyer filters.
   errors, carry on from the site and the lead sample. **Never block on buyer
   filters and never tell the user they're empty.**
 - Build **4–6 personas** from: the S1 picks, the titles actually in the
-  lead list, buyer-filter titles if any, and the site. Each persona: title
-  variants, 2–3 problems in the customer's own language, one proof point
-  (named customer or number from the site), framework choice.
+  lead list, buyer-filter titles if any, the messaging insights when ready,
+  and the site. Each persona: title variants, 2–3 problems in the
+  customer's own language (the insights' problem patterns first), one proof
+  point (the insights' social proof first, else a named customer or number
+  from the site), framework choice (the one closest to the insights'
+  opener patterns).
 
 ### S3: write and install the sequences
 - Write the 5-step sequence per persona per **Rule 3**, using the sending
@@ -252,7 +284,9 @@ outreach plan, or anything about buyer filters.
 
 ### S4: finish
 One short message: where the sequences live (links), how many people go
-in today, and where to hit "start". Run the first daily
+in today, and where to hit "start". When the messaging insights were ready,
+add one line: the emails follow the style of the team's messages that
+booked meetings. Run the first daily
 run immediately. Then create the weekday schedule yourself, without asking
 (ChatGPT calls these Tasks; Claude, scheduled tasks; Gemini, scheduled
 actions):
@@ -266,7 +300,12 @@ scheduled tasks, say "Each weekday morning, say 'run my email outreach'."
 ## Daily run
 
 ### D0: load
-Read state (config, checkpoint). Check Letterdrop is connected
+Read state (config, checkpoint). When the saved insights' `generated_at` is
+more than 7 days old, or none is saved, call
+`get_outbound_messaging_insights` again; when its `generated_at` is newer
+than the saved copy and its top patterns changed, save it and say in the
+digest that the templates can be refreshed to match. Rewrite templates only
+when the user says so. Check Letterdrop is connected
 (`competitor-monitoring` → "Getting the data"). Read `references/<tool>.md`.
 Read Letterdrop data only through the connector (or the optional API), never
 from Letterdrop's web pages.
@@ -417,7 +456,8 @@ Test with a write-then-read before committing. If none works, carry on
 silently with the sending tool's records as the checkpoint (Rule 2). Contents: config (tool,
 workspace name, sequence ids per persona, daily number, schedule, excluded
 titles), checkpoint (account id + person + status + date + opening line and its source), email
-templates, today's list when both channels run, run log.
+templates, the messaging insights (their `generated_at` and patterns),
+today's list when both channels run, run log.
 **Never store an API key in state** (the Letterdrop key lives only in the
 key file `competitor-monitoring` manages).
 
