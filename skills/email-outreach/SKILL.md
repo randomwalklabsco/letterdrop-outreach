@@ -83,6 +83,12 @@ is `ready`:
 - Write in the same style: open the way its openers open, name the problems
   it names, say what makes the product different the way it does, cite the
   social proof it cites, and ask the way its calls to action ask.
+- Match the lead to a segment first. `segments` groups the same messages by
+  who they went to: a `persona` (such as "Finance leaders") and a
+  `company_type` (such as "Mid-market B2B SaaS"). Pick the segment that fits
+  this lead's title and company, and follow its lines, guidance and example
+  before the overall patterns. A segment whose `message_count` is 1 or 2 is
+  a hint, not a rule. When no segment fits, use the overall patterns.
 - Its social proof counts as given by the user: these are their real
   customers and results, quoted as written.
 - The examples are style references. Never send one or lightly edit one.
