@@ -409,7 +409,8 @@ already there for today).
 bounced counts from the tool. If a sequence has sent 50 or more and over 3%
 bounced, add no one to it today and say in the digest: "[Persona] emails are
 bouncing ([N]%). Check the list in [tool] before I add more. Say 'keep going'
-to add people anyway."
+to add people anyway." If the tool doesn't give these counts, skip this check
+silently.
 
 **Check each person before adding them.** Their email is checked (D3), and
 first name, company and `opening_line` are all filled. The opening line is
