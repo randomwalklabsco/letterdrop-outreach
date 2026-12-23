@@ -238,7 +238,11 @@ opener, the problem named, what makes the product different, social proof
 and the call to action, with example messages. In D4, open the way its
 openers open, name the problems it names, cite its social proof, and ask the
 way its calls to action ask, inside the writing rules, lengths and sequence
-here. Its examples are style references: never send or lightly edit one.
+here. Its `segments` group the same messages by who they went to (a
+`persona` and a `company_type`): for each person, use the segment that fits
+their title and company before the overall patterns, treat one with a
+`message_count` of 1 or 2 as a hint, and use the overall patterns when none
+fits. Its examples are style references: never send or lightly edit one.
 Placeholders such as `{first_name}` and `{company}` stand for another
 prospect.
 
