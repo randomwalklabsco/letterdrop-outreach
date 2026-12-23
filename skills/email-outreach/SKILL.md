@@ -1,13 +1,14 @@
 ---
 name: email-outreach
-description: "Daily competitor-signal email outreach on Letterdrop data, sent through the user's own email tool (Smartlead, Apollo, HubSpot, or another sequencer they have connected). Near-zero-question setup (it connects Letterdrop, picks the mailboxes and builds the sequences itself), then a daily run that takes Letterdrop's in-market leads, ranks them, writes short Lavender-style persona emails, each customised to the lead and about the person and their company, and adds them to the right sequence every weekday. Sequences start paused, so the user reviews before anything sends. The user picks how many people a day (20 by default). Use for signal-based or competitor-signal outreach, \"set up my outreach\", \"email my Letterdrop leads\", outreach templates, personas, the daily outreach run, or \"who should I email today\". For LinkedIn messages from Letterdrop use the linkedin-outreach skill."
+description: "Daily competitor-signal email outreach on Letterdrop data, sent through the user's own email tool (Smartlead, Apollo, HubSpot, or another sequencer they have connected). Near-zero-question setup (it connects Letterdrop, picks the mailboxes and builds the sequences itself), then a daily run that takes Letterdrop's in-market leads, ranks them, writes short Lavender-style persona emails, each customised to the lead and about the person and their company, and adds them to the right sequence every weekday. Sequences start paused, so the user reviews before anything sends. It also drafts answers to replies for the user to send. The user picks how many people a day (20 by default). Use for signal-based or competitor-signal outreach, \"set up my outreach\", \"email my Letterdrop leads\", outreach templates, personas, the daily outreach run, or \"who should I email today\". For LinkedIn messages from Letterdrop use the linkedin-outreach skill."
 ---
 
 # Email outreach on Letterdrop leads
 
 Set up once, run every day: **Letterdrop's in-market leads → rank → find
-email → persona email about the person and their company → add to the
-sending tool's sequence → plain-English digest.**
+a checked email → persona email about the person and their company → add to
+the sending tool's sequence → draft answers to replies → plain-English
+digest.**
 
 Lead data comes from Letterdrop through the `competitor-monitoring` skill:
 the Letterdrop connector by default (any AI assistant that accepts a custom
@@ -391,6 +392,10 @@ already there for today).
   ranked first, and say in the digest how many lookups were used. If the
   enrichment tool asks for a cost confirmation, pass it to the user in one
   line with the count.
+  Use only addresses that are checked: Letterdrop's own `contact_work_email`,
+  or a finder result the tool marks valid or verified (see
+  `references/<tool>.md`). Guessed, unverified, risky or catch-all →
+  `skipped: email not verified`. Bounces hurt the user's own mailboxes.
 - **Opening line:** write one per person with an email, per Rule 3. Per
   company, look for the dated fact in this order: `account_confirmed_project`
   and job postings (`get_account_brief`, or the API's
@@ -406,7 +411,20 @@ already there for today).
   function matches, else skip.
 
 ### D4: push
-Per `references/<tool>.md`: find-or-create the contact → skip if
+**Bounce check first.** Read each `Letterdrop Signals` sequence's sent and
+bounced counts from the tool. If a sequence has sent 50 or more and over 3%
+bounced, add no one to it today and say in the digest: "[Persona] emails are
+bouncing ([N]%). Check the list in [tool] before I add more. Say 'keep going'
+to add people anyway." If the tool doesn't give these counts, skip this check
+silently.
+
+**Check each person before adding them.** Their email is checked (D3), and
+first name, company and `opening_line` are all filled. The opening line is
+one sentence under 25 words and passes Rule 1 and the no-slop list. If the
+opening line fails, rewrite it once; anything else failing → skip with the
+reason.
+
+Then, per `references/<tool>.md`: find-or-create the contact → skip if
 already in an active sequence, unsubscribed, bounced or blocked → add
 to that persona's sequence with their `opening_line` → confirm enrollment by reading it back.
 Leads sit in the paused sequence until the user starts it. This skill never sends an email itself.
@@ -414,7 +432,25 @@ Leads sit in the paused sequence until the user starts it. This skill never send
 If credentials fail mid-run, stop pushing, keep today's list in state,
 and tell the user in one sentence how to fix it.
 
-### D5: checkpoint and digest
+### D5: replies
+Read new replies to the `Letterdrop Signals` sequences since the last run,
+when the sending tool's connector can read them. Draft an answer to each;
+never send one. The user sends it from their tool.
+- **Interested or asks a question:** answer it in one or two lines, then
+  offer two times in the next two business days.
+- **Asks the price:** never give a number. Say it depends on their setup
+  and offer a short call.
+- **Wrong person, names someone:** draft a short note to the person they
+  named, saying who pointed you to them. Find that person's email as in D3;
+  none → skip it.
+- **Out of office:** no draft. Note the return date.
+- **Not interested or asks to stop:** no draft. Never add them again.
+If you don't know an answer (a price, a timeline, a customer story), don't
+guess and don't leave a blank. Say you'll cover it on the call. Follow
+Rule 1 and the no-slop list. If replies can't be read, add one line to the
+digest: "Paste any reply here and I'll write your answer."
+
+### D6: checkpoint and digest
 Record only confirmed-enrolled or deliberately-skipped leads (with the
 reason). Failed pushes retry tomorrow.
 
@@ -422,6 +458,8 @@ Digest every run, even when nothing was added, in the no-slop voice:
 - how many new people were ready, how many were added, split by persona
 - how many skipped and why, in plain words ("9 had no email we could find")
 - whether they need to do anything (start the paused sequences, reconnect)
+- the reply drafts from D5, each under the person's first name and company
+- the bounce warning from D4, when there is one
 - if today's number exceeds what their mailboxes can send (see **Daily
   volume**), one line: "Your mailboxes send about X new emails a day, so
   the rest go out over the next few days."
